@@ -16,6 +16,7 @@ Statyczna strona wizytowka sklepu **Owocowy Raj** przygotowana w czystym HTML i 
     `-- img
         |-- favicon.svg
         |-- hero-market-scene.svg
+        |-- kozlowek-owoce.png
         `-- produce-display.svg
 ```
 

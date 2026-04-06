@@ -124,7 +124,32 @@ section[id] {
   font-size: 0.97rem;
 }
 
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms ease;
+  opacity: 0.72;
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  transform: scaleX(1);
+}
+
 .button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -132,6 +157,7 @@ section[id] {
   padding: 0 24px;
   border-radius: 999px;
   font-weight: 700;
+  overflow: hidden;
   transition:
     transform 180ms ease,
     background-color 180ms ease,
@@ -162,9 +188,24 @@ section[id] {
   box-shadow: var(--shadow);
 }
 
+.button-solid::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 -24%;
+  width: 36%;
+  transform: skewX(-20deg) translateX(-180%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+  transition: transform 520ms ease;
+}
+
 .button-solid:hover,
 .button-solid:focus-visible {
   background: var(--primary-strong);
+}
+
+.button-solid:hover::before,
+.button-solid:focus-visible::before {
+  transform: skewX(-20deg) translateX(440%);
 }
 
 .button-ghost {
@@ -310,6 +351,18 @@ section[id] {
   border: 1px solid rgba(38, 63, 44, 0.07);
 }
 
+.hero-facts li:nth-child(1) {
+  animation: fade-up 760ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.hero-facts li:nth-child(2) {
+  animation: fade-up 760ms cubic-bezier(0.22, 1, 0.36, 1) 280ms both;
+}
+
+.hero-facts li:nth-child(3) {
+  animation: fade-up 760ms cubic-bezier(0.22, 1, 0.36, 1) 380ms both;
+}
+
 .offer-card,
 .benefit-card,
 .text-card,
@@ -355,12 +408,13 @@ section[id] {
 
 .hero-visual {
   display: grid;
-  align-content: space-between;
-  gap: 22px;
+  align-content: start;
+  gap: 18px;
   background:
-    radial-gradient(circle at top right, rgba(227, 154, 66, 0.28), transparent 28%),
-    linear-gradient(145deg, rgba(99, 141, 77, 0.92), rgba(58, 97, 43, 0.96));
-  color: #fff;
+    radial-gradient(circle at top right, rgba(227, 154, 66, 0.22), transparent 28%),
+    radial-gradient(circle at bottom left, rgba(95, 143, 72, 0.18), transparent 32%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.82), rgba(244, 239, 229, 0.76));
+  color: var(--text);
 }
 
 .hero-copy {
@@ -377,6 +431,14 @@ section[id] {
   gap: 10px;
 }
 
+.visual-intro .pill:nth-child(1) {
+  animation: fade-up 720ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+.visual-intro .pill:nth-child(2) {
+  animation: fade-up 720ms cubic-bezier(0.22, 1, 0.36, 1) 200ms both;
+}
+
 .pill {
   display: inline-flex;
   align-items: center;
@@ -389,24 +451,124 @@ section[id] {
   font-weight: 700;
 }
 
+.hero-visual .pill {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(38, 63, 44, 0.08);
+  color: var(--text);
+  box-shadow: 0 10px 24px rgba(32, 48, 37, 0.08);
+}
+
 .pill-accent {
   background: rgba(227, 154, 66, 0.18);
 }
 
+.hero-visual .pill-accent {
+  color: #8f5719;
+}
+
+.visual-stage {
+  position: relative;
+  min-height: 460px;
+  padding: 18px;
+  border-radius: 28px;
+  background:
+    linear-gradient(180deg, rgba(95, 143, 72, 0.16), rgba(255, 255, 255, 0.1)),
+    rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(38, 63, 44, 0.08);
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36);
+  animation: fade-up 920ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+}
+
+.visual-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(6px);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.visual-orb-one {
+  top: 18px;
+  right: 22px;
+  width: 118px;
+  height: 118px;
+  background: rgba(227, 154, 66, 0.24);
+  animation: orb-drift 8s ease-in-out infinite;
+}
+
+.visual-orb-two {
+  left: -16px;
+  bottom: 42px;
+  width: 136px;
+  height: 136px;
+  background: rgba(95, 143, 72, 0.18);
+  animation: orb-drift 9s ease-in-out 0.8s infinite reverse;
+}
+
+.visual-media {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  min-height: 424px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 26px 54px rgba(32, 48, 37, 0.18);
+}
+
+.visual-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(27, 40, 29, 0.02) 0%, rgba(27, 40, 29, 0.08) 68%, rgba(27, 40, 29, 0.32) 100%);
+  pointer-events: none;
+}
+
 .hero-visual img {
   width: 100%;
-  max-width: 520px;
-  justify-self: center;
+  height: 100%;
+  min-height: 424px;
+  object-fit: cover;
+  object-position: 50% 36%;
+  transform: scale(1.06);
+  animation:
+    hero-photo-settle 1100ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both,
+    hero-photo-float 10s ease-in-out 1.35s infinite alternate;
+}
+
+.visual-chip {
+  position: absolute;
+  z-index: 2;
+  left: 34px;
+  bottom: 32px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.92);
+  border: 1px solid rgba(38, 63, 44, 0.08);
+  box-shadow: 0 18px 34px rgba(32, 48, 37, 0.12);
+  color: var(--text);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
 }
 
 .visual-note {
   display: grid;
   gap: 8px;
+  padding-inline: 6px;
+  animation: fade-up 860ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both;
+}
+
+.visual-note h2 {
+  color: var(--text);
 }
 
 .visual-note p {
   margin: 0;
-  color: rgba(255, 255, 255, 0.84);
+  color: var(--muted);
 }
 
 .section-heading {
@@ -811,6 +973,23 @@ section[id] {
     padding: 24px;
   }
 
+  .visual-stage {
+    min-height: 380px;
+    padding: 14px;
+  }
+
+  .visual-media,
+  .hero-visual img {
+    min-height: 340px;
+  }
+
+  .visual-chip {
+    left: 24px;
+    right: 24px;
+    bottom: 22px;
+    text-align: center;
+  }
+
   .map-frame-card {
     padding: 14px;
   }
@@ -856,6 +1035,9 @@ section[id] {
 
   .hero-copy,
   .hero-visual,
+  .visual-stage,
+  .visual-intro .pill,
+  .hero-facts li,
   .story-section .section-heading,
   .offer-section .section-heading,
   .benefits-section .section-heading,
@@ -866,7 +1048,10 @@ section[id] {
   .map-frame-card,
   .offer-card,
   .benefit-card,
-  .map-dot {
+  .map-dot,
+  .visual-orb,
+  .hero-visual img,
+  .visual-note {
     animation: none;
   }
 }
@@ -894,5 +1079,41 @@ section[id] {
 
   100% {
     box-shadow: 0 0 0 0 rgba(227, 154, 66, 0);
+  }
+}
+
+@keyframes hero-photo-settle {
+  from {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes hero-photo-float {
+  from {
+    transform: scale(1.06) translateY(0);
+  }
+
+  to {
+    transform: scale(1.1) translateY(-8px);
+  }
+}
+
+@keyframes orb-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(8px, -10px, 0);
+  }
+
+  to {
+    transform: translate3d(-6px, 8px, 0);
   }
 }
