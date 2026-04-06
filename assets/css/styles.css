@@ -181,7 +181,8 @@ section[id] {
 .story-section,
 .offer-section,
 .benefits-section,
-.contact-section {
+.contact-section,
+.map-section {
   padding: 42px 0;
 }
 
@@ -224,7 +225,8 @@ section[id] {
 .text-card,
 .note-card,
 .contact-card,
-.hours-card {
+.hours-card,
+.map-card {
   padding: 34px;
 }
 
@@ -253,7 +255,9 @@ section[id] {
 .offer-card p,
 .benefit-card p,
 .contact-intro,
-.visit-box p {
+.visit-box p,
+.map-copy p,
+.map-hint {
   color: var(--muted);
 }
 
@@ -305,6 +309,23 @@ section[id] {
   border: 1px solid rgba(38, 63, 44, 0.07);
 }
 
+.surface-card,
+.offer-card,
+.benefit-card {
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease,
+    border-color 220ms ease;
+}
+
+.surface-card:hover,
+.offer-card:hover,
+.benefit-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 30px 68px rgba(32, 48, 37, 0.12);
+  border-color: rgba(95, 143, 72, 0.18);
+}
+
 .hero-facts strong,
 .offer-card h3,
 .benefit-card h3,
@@ -331,6 +352,14 @@ section[id] {
     radial-gradient(circle at top right, rgba(227, 154, 66, 0.28), transparent 28%),
     linear-gradient(145deg, rgba(99, 141, 77, 0.92), rgba(58, 97, 43, 0.96));
   color: #fff;
+}
+
+.hero-copy {
+  animation: fade-up 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-visual {
+  animation: fade-up 820ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
 }
 
 .visual-intro {
@@ -387,6 +416,35 @@ section[id] {
 .section-heading p {
   max-width: 56ch;
   margin: 0;
+}
+
+.story-section .section-heading,
+.offer-section .section-heading,
+.benefits-section .section-heading,
+.contact-card,
+.hours-card,
+.map-card {
+  animation: fade-up 760ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.offer-card:nth-child(1),
+.benefit-card:nth-child(1) {
+  animation: fade-up 760ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+}
+
+.offer-card:nth-child(2),
+.benefit-card:nth-child(2) {
+  animation: fade-up 760ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.offer-card:nth-child(3),
+.benefit-card:nth-child(3) {
+  animation: fade-up 760ms cubic-bezier(0.22, 1, 0.36, 1) 160ms both;
+}
+
+.offer-card:nth-child(4),
+.benefit-card:nth-child(4) {
+  animation: fade-up 760ms cubic-bezier(0.22, 1, 0.36, 1) 220ms both;
 }
 
 .story-layout {
@@ -509,6 +567,11 @@ section[id] {
   text-align: right;
 }
 
+.address-link {
+  font-weight: 700;
+  color: var(--primary-strong);
+}
+
 .placeholder {
   color: var(--primary-strong);
 }
@@ -519,6 +582,76 @@ section[id] {
   border-radius: 22px;
   background: rgba(255, 255, 255, 0.52);
   border: 1px solid rgba(38, 63, 44, 0.08);
+}
+
+.map-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(320px, 1.05fr);
+  gap: 24px;
+  align-items: stretch;
+  background:
+    radial-gradient(circle at top left, rgba(227, 154, 66, 0.12), transparent 26%),
+    var(--surface);
+}
+
+.map-copy {
+  display: grid;
+  align-content: center;
+  gap: 18px;
+}
+
+.map-copy h2 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2rem, 3vw, 3rem);
+  letter-spacing: -0.04em;
+  line-height: 1.06;
+}
+
+.map-copy p {
+  margin: 0;
+  max-width: 48ch;
+}
+
+.map-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.map-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.map-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgba(227, 154, 66, 0.45);
+  animation: map-pulse 2s ease-out infinite;
+}
+
+.map-embed {
+  position: relative;
+  min-height: 360px;
+  overflow: hidden;
+  border-radius: 26px;
+  border: 1px solid rgba(38, 63, 44, 0.08);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.map-embed iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  display: block;
 }
 
 .site-footer {
@@ -551,6 +684,7 @@ section[id] {
   .hero-layout,
   .story-layout,
   .contact-layout,
+  .map-card,
   .section-heading {
     grid-template-columns: 1fr;
   }
@@ -582,7 +716,8 @@ section[id] {
   .text-card,
   .note-card,
   .contact-card,
-  .hours-card {
+  .hours-card,
+  .map-card {
     padding: 24px;
   }
 
@@ -602,6 +737,11 @@ section[id] {
   .hours-list strong {
     text-align: left;
   }
+
+  .map-embed,
+  .map-embed iframe {
+    min-height: 300px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -609,7 +749,50 @@ section[id] {
     scroll-behavior: auto;
   }
 
-  .button {
+  .button,
+  .surface-card,
+  .offer-card,
+  .benefit-card {
     transition: none;
+  }
+
+  .hero-copy,
+  .hero-visual,
+  .story-section .section-heading,
+  .offer-section .section-heading,
+  .benefits-section .section-heading,
+  .contact-card,
+  .hours-card,
+  .map-card,
+  .offer-card,
+  .benefit-card,
+  .map-dot {
+    animation: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes map-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(227, 154, 66, 0.46);
+  }
+
+  70% {
+    box-shadow: 0 0 0 14px rgba(227, 154, 66, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(227, 154, 66, 0);
   }
 }
