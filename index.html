@@ -292,13 +292,24 @@
 
     <section class="map-section" aria-labelledby="mapa-title">
       <div class="container">
-        <div class="surface-card map-card">
-          <div class="map-copy">
+        <div class="section-heading map-heading">
+          <div>
             <p class="section-kicker">Mapa dojazdu</p>
-            <h2 id="mapa-title">Jak naj&#322;atwiej trafi&#263; do Owocowego Raju</h2>
+            <h2 id="mapa-title">Dojazd i szybkie otwarcie trasy w jednym miejscu.</h2>
+          </div>
+          <p>
+            Mapa domyka sekcj&#281; kontaktu i prowadzi klienta prosto do sklepu. Mo&#380;na klikn&#261;&#263;
+            przycisk, adres albo sam widok mapy.
+          </p>
+        </div>
+
+        <div class="map-layout">
+          <article class="surface-card map-copy-card">
+            <p class="map-label">Owocowy Raj</p>
+            <h3>ul. Wlotowa 1/6, Krak&oacute;w</h3>
             <p>
-              Sklep znajduje si&#281; przy ul. Wlotowa 1/6 w Krakowie. Mo&#380;esz klikn&#261;&#263; przycisk
-              poni&#380;ej albo skorzysta&#263; bezpo&#347;rednio z mapy z pinezk&#261; ustawion&#261; na adres sklepu.
+              Je&#347;li klient jest ju&#380; w drodze, wystarczy jedno klikni&#281;cie, aby otworzy&#263;
+              Google Maps i od razu wyznaczy&#263; tras&#281; do sklepu.
             </p>
 
             <div class="map-actions">
@@ -310,20 +321,46 @@
               >
                 Otw&oacute;rz w Google Maps
               </a>
-              <p class="map-hint">
-                <span class="map-dot" aria-hidden="true"></span>
-                Pinezka wskazuje dok&#322;adny adres sklepu.
-              </p>
+              <a
+                class="button button-ghost"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=ul.+Wlotowa+1%2F6%2C+Krakow"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Wyznacz tras&#281;
+              </a>
             </div>
-          </div>
 
-          <div class="map-embed">
-            <iframe
-              title="Mapa dojazdu do sklepu Owocowy Raj"
-              src="https://www.google.com/maps?q=ul.+Wlotowa+1%2F6%2C+Krakow&amp;z=16&amp;output=embed"
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-            ></iframe>
+            <p class="map-hint">
+              <span class="map-dot" aria-hidden="true"></span>
+              Pinezka wskazuje dok&#322;adn&#261; lokalizacj&#281; sklepu.
+            </p>
+          </article>
+
+          <div class="surface-card map-frame-card">
+            <div class="map-frame-top">
+              <span class="map-window-dot"></span>
+              <span class="map-window-dot"></span>
+              <span class="map-window-dot"></span>
+              <p>Kliknij map&#281;, aby otworzy&#263; pe&#322;ny widok</p>
+            </div>
+
+            <div class="map-embed">
+              <a
+                class="map-overlay-link"
+                href="https://www.google.com/maps/search/?api=1&amp;query=ul.+Wlotowa+1%2F6%2C+Krakow"
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                Otw&oacute;rz pe&#322;n&#261; map&#281;
+              </a>
+              <iframe
+                title="Mapa dojazdu do sklepu Owocowy Raj"
+                src="https://www.google.com/maps?q=ul.+Wlotowa+1%2F6%2C+Krakow&amp;z=16&amp;output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
           </div>
         </div>
       </div>
